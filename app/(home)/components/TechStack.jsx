@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Terminal } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Braces, Database, Layers3 } from "lucide-react";
 import { FaJava } from "react-icons/fa";
 import {
   SiApachekafka, SiDocker, SiFastapi, SiKubernetes, SiLangchain, SiLaravel,
@@ -11,69 +11,112 @@ import styles from "./TechStack.module.css";
 
 const groups = [
   {
-    title: "Application development", finish: "mint",
-    tools: [["Java", FaJava], ["Python", SiPython], ["Spring Boot", SiSpringboot], ["FastAPI", SiFastapi], ["Laravel", SiLaravel], ["React", SiReact]],
+    id: "development",
+    title: "Application development",
+    Icon: Braces,
+    tools: [
+      ["Java", "Service development", FaJava],
+      ["Python", "APIs and ML", SiPython],
+      ["Spring Boot", "Backend services", SiSpringboot],
+      ["FastAPI", "Python APIs", SiFastapi],
+      ["Laravel", "Client platforms", SiLaravel],
+      ["React", "Web interfaces", SiReact],
+    ],
   },
   {
-    title: "Data & AI", finish: "cream",
-    tools: [["PostgreSQL", SiPostgresql], ["Redis", SiRedis], ["Kafka", SiApachekafka], ["LangChain", SiLangchain]],
+    id: "data",
+    title: "Data & AI",
+    Icon: Database,
+    tools: [
+      ["PostgreSQL", "Relational and spatial data", SiPostgresql],
+      ["Redis", "Caching", SiRedis],
+      ["Kafka", "Event streaming", SiApachekafka],
+      ["LangChain", "AI agents and retrieval", SiLangchain],
+    ],
   },
   {
-    title: "Infrastructure", finish: "copper",
-    tools: [["Docker", SiDocker], ["Kubernetes", SiKubernetes]],
+    id: "infrastructure",
+    title: "Infrastructure",
+    Icon: Layers3,
+    tools: [
+      ["Docker", "Application containers", SiDocker],
+      ["Kubernetes", "Container orchestration", SiKubernetes],
+    ],
   },
 ];
 
-const satellites = groups.flatMap(({ tools, finish }) => tools.map(([name, Icon]) => ({ name, Icon, finish })));
-
 export default function TechStack() {
-  const section = useRef(null);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
+  function handleTabKey(event, index) {
+    let next;
+    switch (event.key) {
+      case "ArrowRight":
+        next = (index + 1) % groups.length;
+        break;
+      case "ArrowLeft":
+        next = (index + groups.length - 1) % groups.length;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = groups.length - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    setSelected(next);
+    tabs.current.children[next].focus();
+  }
 
   return (
-    <section ref={section} id="tech-stack" aria-labelledby="stack-heading" className={styles.section}>
+    <section id="tech-stack" aria-labelledby="stack-heading" tabIndex={-1} className={styles.section}>
       <div className={`page-width ${styles.layout}`}>
-        <div className={styles.inventory}>
-          <h2 id="stack-heading">Core <em>stack.</em></h2>
-          {groups.map(({ title, finish, tools }) => (
-            <div key={title} className={styles.group} data-finish={finish}>
-              <h3><span aria-hidden="true" />{title}</h3>
-              <ul>{tools.map(([name]) => <li key={name}>{name}</li>)}</ul>
+        <div className={styles.heading}>
+          <h2 id="stack-heading">Core stack<span>.</span></h2>
+          <a href="#skills" className="text-link">See all skills <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+        <div className={styles.board}>
+          <div ref={tabs} className={styles.tabs} role="tablist" aria-label="Technology categories">
+            {groups.map(({ id, title, Icon }, index) => (
+              <button
+                key={id}
+                id={`stack-tab-${id}`}
+                type="button"
+                role="tab"
+                aria-selected={index === selected}
+                aria-controls={`stack-panel-${id}`}
+                tabIndex={index === selected ? 0 : -1}
+                onClick={() => setSelected(index)}
+                onKeyDown={(event) => handleTabKey(event, index)}
+              >
+                <Icon size={18} aria-hidden="true" /> {title}
+              </button>
+            ))}
+          </div>
+          {groups.map(({ id, tools }, index) => (
+            <div
+              key={id}
+              className={styles.panel}
+              id={`stack-panel-${id}`}
+              role="tabpanel"
+              aria-labelledby={`stack-tab-${id}`}
+              tabIndex={0}
+              hidden={selected !== index}
+            >
+              <ul className={styles.tools}>
+                {tools.map(([name, purpose, Icon]) => (
+                  <li key={name}>
+                    <span className={styles.icon}><Icon aria-hidden="true" /></span>
+                    <div><p>{name}</p><span>{purpose}</span></div>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </div>
-        <div className={styles.visual} data-paused={paused || !inView}>
-          <div className={styles.stage} aria-hidden="true">
-            <div className={styles.space}>
-              <i className={styles.axis} />
-              <i className={styles.outerRing} />
-              <i className={styles.innerRing} />
-              <div className={styles.processor}>
-                <i className={styles.topPlate}><span /></i>
-                <i className={styles.sidePlate} />
-                <i className={styles.displayPlate}><Terminal strokeWidth={2.4} /></i>
-              </div>
-              {satellites.map(({ name, Icon, finish }, index) => (
-                <span key={name} className={styles.satellite}
-                  data-orbit={index % 2 === 0 ? "outer" : "inner"}
-                  data-finish={finish} style={{ "--phase": `${Math.floor(index / 2) * 60 + (index % 2) * 30}deg` }}>
-                  <Icon />
-                </span>
-              ))}
-            </div>
-          </div>
-          <button type="button" onClick={() => setPaused(value => !value)} className={styles.control}
-            aria-label={paused ? "Resume orbit" : "Pause orbit"}>
-            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            {paused ? "Resume orbit" : "Pause orbit"}
-          </button>
         </div>
       </div>
     </section>

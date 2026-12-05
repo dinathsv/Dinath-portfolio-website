@@ -1,47 +1,53 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navigation = [
-  { label: "Overview", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Articles", href: "/#articles" },
-  { label: "About", href: "/#about" },
+  { label: "Home", id: "overview" },
+  { label: "Work", id: "work" },
+  { label: "Stack", id: "tech-stack" },
+  { label: "Writing", id: "articles" },
+  { label: "About", id: "about" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [section, setSection] = useState(null);
+  const [section, setSection] = useState("overview");
   const menuButton = useRef(null);
   const header = useRef(null);
   const nav = useRef(null);
 
   useEffect(() => {
-    if (pathname !== "/") return;
-    const updateSection = () => {
-      const offset = header.current.offsetHeight + window.innerHeight * 0.25;
-      const about = document.getElementById("about");
-      const articles = document.getElementById("articles");
-      const work = document.getElementById("work");
-      if (about && about.getBoundingClientRect().top <= offset) setSection("About");
-      else if (articles && articles.getBoundingClientRect().top <= offset) setSection("Articles");
-      else if (work && work.getBoundingClientRect().top <= offset) setSection("Projects");
-      else setSection("Overview");
-    };
-    updateSection();
-    window.addEventListener("scroll", updateSection, { passive: true });
-    window.addEventListener("resize", updateSection);
+    if (!isHome) return;
+    const sections = navigation.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    let observer;
+
+    function observeSections() {
+      observer?.disconnect();
+      const marker = Math.min(
+        window.innerHeight - 1,
+        Math.max(header.current.offsetHeight + 12, Math.round(window.innerHeight * .29)),
+      );
+      observer = new IntersectionObserver((entries) => {
+        const current = entries.findLast((entry) => entry.isIntersecting);
+        if (current) setSection(current.target.id);
+      }, { rootMargin: `-${marker}px 0px -${window.innerHeight - marker - 1}px 0px` });
+      sections.forEach((element) => observer.observe(element));
+    }
+
+    observeSections();
+    window.addEventListener("resize", observeSections);
     return () => {
-      window.removeEventListener("scroll", updateSection);
-      window.removeEventListener("resize", updateSection);
+      observer?.disconnect();
+      window.removeEventListener("resize", observeSections);
     };
-  }, [pathname]);
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -55,36 +61,46 @@ export default function Header() {
     const closeIfOutside = (event) => {
       if (!header.current?.contains(event.target)) setMenuOpen(false);
     };
+    const mobile = window.matchMedia("(max-width: 800px)");
+    const closeOnDesktop = (event) => {
+      if (!event.matches) setMenuOpen(false);
+    };
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", closeIfOutside);
     document.addEventListener("focusin", closeIfOutside);
+    mobile.addEventListener("change", closeOnDesktop);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", closeIfOutside);
       document.removeEventListener("focusin", closeIfOutside);
+      mobile.removeEventListener("change", closeOnDesktop);
     };
   }, [menuOpen]);
 
-  const active = pathname === "/" ? section || "Overview" : pathname === "/projects" ? "Projects" : "Contact";
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   return (
     <header className="site-header" ref={header}>
       <div className="page-width header-inner">
-        <Link href="/" className="wordmark" aria-label="Sivaranjan Dinath, home" onClick={() => setMenuOpen(false)}>
-          <Image src="/icon.png" className="brand-icon" width={40} height={40} alt="" unoptimized />
-          <span><span className="wordmark-first">Sivaranjan </span>Dinath</span>
+        <Link href="/" className="wordmark" aria-label="Sivaranjan Dinath, home" onClick={closeMenu}>
+          <span className="brand-icon" aria-hidden="true">SD</span>
+          Dinath
         </Link>
         <nav ref={nav} className={`top-nav${menuOpen ? " is-open" : ""}`} id="primary-navigation" aria-label="Primary">
-          {navigation.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={active === label ? (href === pathname ? "page" : "location") : undefined} onClick={() => setMenuOpen(false)}>
-              {label}
-            </Link>
-          ))}
+          {navigation.map(({ id, label }) => {
+            if (isHome) {
+              return <a key={id} href={`#${id}`} aria-current={section === id ? "location" : undefined} onClick={closeMenu}>{label}</a>;
+            }
+            const isArchive = id === "work" && pathname === "/projects";
+            return <Link key={id} href={isArchive ? "/projects" : `/#${id}`} aria-current={isArchive ? "page" : undefined} onClick={closeMenu}>{label}</Link>;
+          })}
         </nav>
         <div className="header-actions">
           <ThemeToggle />
-          <Link href="/contact" className="contact-link" aria-current={active === "Contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>
-            Get in touch
+          <Link href="/contact" className="contact-link" aria-current={pathname === "/contact" ? "page" : undefined} onClick={closeMenu}>
+            Contact <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <button
             className="menu-trigger" ref={menuButton} type="button"

@@ -1,14 +1,11 @@
-import { BadgeCheck, BriefcaseBusiness, Download, GraduationCap, Star } from "lucide-react";
+import { Award as AwardIcon, BadgeCheck, BriefcaseBusiness, Download, GraduationCap } from "lucide-react";
 import { config } from "@/config";
 import styles from "./Background.module.css";
 
 function Award({ award }) {
   return (
     <article className={styles.award}>
-      <div className={styles.medal} aria-hidden="true">
-        <span className={styles.ribbon} />
-        <span className={styles.medalFace}><Star /></span>
-      </div>
+      <span className={styles.medal}><AwardIcon aria-hidden="true" /></span>
       <div>
         <p className={styles.awardDate}>Award · {award.date}</p>
         <h3>{award.title}</h3>
@@ -20,11 +17,11 @@ function Award({ award }) {
 
 export default function Background() {
   return (
-    <section id="about" aria-labelledby="about-title" className={styles.about}>
+    <section id="about" aria-labelledby="about-title" tabIndex={-1} className={styles.about}>
       <div className="page-width">
         <div className={styles.lead}>
           <div className={styles.intro}>
-            <h2 id="about-title">About <em>me.</em></h2>
+            <h2 id="about-title">About me<span>.</span></h2>
             <p>
               I study IT at the University of Moratuwa. For my freelance clients,
               I’ve handled everything from setting up domains to tracking down
@@ -77,7 +74,7 @@ export default function Background() {
         </div>
 
         <div className={styles.repertoire}>
-          <section id="skills" aria-labelledby="skills-title">
+          <section id="skills" aria-labelledby="skills-title" tabIndex={-1}>
             <h3 className={styles.sectionTitle} id="skills-title">Technical skills</h3>
             <dl className={styles.skills}>
               {config.skills.map((group) => (

@@ -29,7 +29,7 @@ export function ProjectsList({ projects }) {
           </button>
         ))}
       </div>
-      <p className={styles.screenReaderText} role="status">{visibleProjects.length} projects</p>
+      <p className="sr-only" role="status">{visibleProjects.length} projects</p>
       <div id="project-list" className={styles.archiveGrid}>
         {visibleProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
       </div>
