@@ -1,6 +1,6 @@
 import HeroSection from "./components/HeroSection";
-import FeaturedWork from "./components/FeaturedWork";
 import TechStack from "./components/TechStack";
+import FeaturedWork from "./components/FeaturedWork";
 import Articles from "./components/Articles";
 import Background from "./components/Background";
 
@@ -8,8 +8,8 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <FeaturedWork />
       <TechStack />
+      <FeaturedWork />
       <Articles />
       <Background />
     </>

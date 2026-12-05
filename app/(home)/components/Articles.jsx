@@ -46,7 +46,7 @@ export default function Articles() {
   const [latest, ...earlierArticles] = config.articles;
 
   return (
-    <section id="articles" className={styles.section} aria-labelledby="articles-title" tabIndex={-1}>
+    <section id="articles" className={styles.section} aria-labelledby="articles-title">
       <div className="page-width">
         <div className={styles.heading}>
           <h2 id="articles-title">Articles<span aria-hidden="true">.</span></h2>

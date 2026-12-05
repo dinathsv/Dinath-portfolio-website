@@ -13,13 +13,11 @@
 }
 
 .heading h2 {
-  font-size: clamp(2.6rem, 5.15vw, 4.7rem);
-  font-weight: 675;
-  line-height: .98;
-  letter-spacing: -.06em;
+  font: 400 clamp(3rem, 5.4vw, 5rem)/1.06 var(--serif);
+  letter-spacing: -.063em;
 }
 
-.heading h2 span { color: var(--accent); }
+.heading h2 span { color: var(--orange); }
 
 .heading p {
   max-width: 37ch;
@@ -41,8 +39,7 @@
   height: 100%;
   padding: clamp(.9rem, 1.5vw, 1.4rem);
   border: 1px solid var(--line);
-  border-radius: .85rem;
-  background: var(--surface);
+  border-radius: 5px;
   color: var(--ink);
   transition: border-color .18s ease;
 }
@@ -56,7 +53,7 @@
 .cover {
   width: 100%;
   overflow: hidden;
-  border-radius: .45rem;
+  border-radius: 3px;
 }
 
 .cover img {
@@ -65,7 +62,7 @@
   height: auto;
 }
 
-.featured .cover { border-radius: .8rem .8rem 0 0; }
+.featured .cover { border-radius: 4px 4px 0 0; }
 
 .body { min-width: 0; }
 
@@ -73,7 +70,7 @@
 
 .topic {
   margin-bottom: .6rem;
-  color: var(--accent);
+  color: var(--teal);
   font: 600 .8rem/1.4 var(--mono);
   letter-spacing: .075em;
   text-transform: uppercase;
@@ -88,8 +85,7 @@
 }
 
 .featured h3 {
-  font-size: clamp(1.85rem, 3.2vw, 3.15rem);
-  line-height: 1.08;
+  font: 400 clamp(1.85rem, 3.2vw, 3.15rem)/1.08 var(--serif);
   letter-spacing: -.048em;
 }
 
@@ -120,7 +116,7 @@
 }
 
 .card:is(:hover, :focus-visible) { border-color: var(--control-border); }
-.card:is(:hover, :focus-visible) .action { color: var(--accent); }
+.card:is(:hover, :focus-visible) .action { color: var(--orange); }
 .card:is(:hover, :focus-visible) .action > span:first-of-type { text-decoration-color: currentColor; }
 
 @media (min-width: 620px) {

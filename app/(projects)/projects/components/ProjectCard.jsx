@@ -4,20 +4,21 @@ import styles from "./projects.module.css";
 
 const presentation = {
   "/projects/resqai_logo.jpeg": {
-    artwork: "/projects/resqai-relief-map.webp",
     category: "Geospatial AI",
     summary: "Flood forecasts for 25 Sri Lankan districts, with hospital routing and crisis reports in Sinhala, Tamil and English.",
   },
   "/projects/CORE_logo.png": {
-    artwork: "/projects/core-routing-engine.webp",
+    tone: "forest",
     category: "Distributed systems",
     summary: "Kafka connects inventory, orders and suppliers. Operators ask Assist to check stock, investigate logs and look up demand forecasts.",
   },
   "/projects/IVY_logo.jpeg": {
-    artwork: "/projects/ivy-order-receipt.webp",
+    tone: "clay",
     category: "E-commerce",
     summary: "A live order management platform with dynamic pricing, SMS updates and automated invoices.",
   },
+  "/projects/VFIX_logo.jpeg": { tone: "clay" },
+  "/projects/MAMcrago_logo.jpeg": { tone: "forest" },
 };
 
 const appIcons = {
@@ -26,7 +27,7 @@ const appIcons = {
   "Online Auction & E-Commerce Shopping System": Gavel,
 };
 
-function ProjectCover({ project, artwork, featured }) {
+function ProjectCover({ project, tone, featured }) {
   if (project.image === "/logo.jpg" || !project.image) {
     const Icon = appIcons[project.title] || Code2;
     return (
@@ -37,12 +38,12 @@ function ProjectCover({ project, artwork, featured }) {
   }
 
   return (
-    <div className={`${styles.cover} ${artwork ? styles.artwork : styles.logoCover}`}>
+    <div className={`${styles.cover} ${styles.logoCover}`} data-tone={tone}>
       <Image
-        src={artwork || project.image}
+        src={project.image}
         alt=""
         fill
-        sizes={featured ? "(min-width: 1392px) 460px, (min-width: 850px) 34vw, (min-width: 640px) 45vw, 92vw" : "(min-width: 760px) 44vw, 92vw"}
+        sizes={featured ? "(min-width: 920px) 31vw, (min-width: 660px) 45vw, 92vw" : "(min-width: 760px) 44vw, 92vw"}
       />
     </div>
   );
@@ -59,7 +60,7 @@ export function ProjectCard({ project, featured = false }) {
 
   return (
     <article className={styles.card}>
-      <ProjectCover project={project} artwork={details?.artwork} featured={featured} />
+      <ProjectCover project={project} tone={details?.tone} featured={featured} />
       <div className={styles.cardBody}>
         <p className={styles.category}>
           {details?.category || (project.demo ? "Client platform" : "Web application")}

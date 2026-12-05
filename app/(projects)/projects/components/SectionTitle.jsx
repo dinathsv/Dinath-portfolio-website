@@ -6,11 +6,11 @@ export default function SectionTitle() {
   return (
     <header className={styles.archiveHeading}>
       <div>
-        <h1 className={styles.heading}>Project archive<span>.</span></h1>
+        <h1 className={styles.heading}>Project <em>archive.</em></h1>
         <p>Backend systems, AI services and web platforms I’ve built for clients and coursework.</p>
       </div>
       <a
-        className="text-link"
+        className={styles.archiveLink}
         href={`https://github.com/${config.social.github}`}
         target="_blank"
         rel="noopener noreferrer"

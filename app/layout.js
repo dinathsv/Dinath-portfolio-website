@@ -23,7 +23,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={geistSans.className} id="top">
-        <ThemeProvider attribute="data-theme" storageKey="portfolio-theme" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="data-theme" storageKey="portfolio-theme" defaultTheme="system" enableSystem>
           <a className="skip-link" href="#main-content">Skip to content</a>
           <Header />
           <main id="main-content" tabIndex={-1}>{children}</main>
