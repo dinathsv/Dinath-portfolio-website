@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, BookOpen, Folder, House, UserRound } from "lucide-react";
+import MobileDrawer from "./MobileDrawer";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Navigation.module.css";
 
@@ -32,7 +33,16 @@ export default function Header() {
     updateSection();
     window.addEventListener("scroll", updateSection, { passive: true });
     window.addEventListener("resize", updateSection);
-    return () => {
+    const links = navigation.map(item => {
+    const archive = item.id === "work" && pathname === "/projects";
+    return {
+      ...item,
+      href: archive ? "/projects" : `/#${item.id}`,
+      current: archive ? "page" : pathname === "/" && section === item.id ? "location" : undefined,
+    };
+  });
+
+  return () => {
       window.removeEventListener("scroll", updateSection);
       window.removeEventListener("resize", updateSection);
     };
@@ -46,27 +56,19 @@ export default function Header() {
           <span><span className="wordmark-first">Sivaranjan </span>Dinath</span>
         </Link>
         <nav className={styles.menu} aria-label="Primary">
-          {navigation.map(({ id, label, mobileLabel, Icon }) => {
-            const archive = id === "work" && pathname === "/projects";
-            return (
-              <Link key={id} href={archive ? "/projects" : `/#${id}`}
-                aria-current={archive ? "page" : pathname === "/" && section === id ? "location" : undefined}>
-                <Icon aria-hidden="true" />
-                {mobileLabel ? (
-                  <>
-                    <span className="hidden min-[821px]:inline">{label}</span>
-                    <span className="min-[821px]:hidden">{mobileLabel}</span>
-                  </>
-                ) : <span>{label}</span>}
-              </Link>
-            );
-          })}
+          {links.map(({ id, href, label, current, Icon }) => (
+            <Link key={id} href={href} aria-current={current}>
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          ))}
         </nav>
         <div className="header-actions">
           <ThemeToggle />
           <Link href="/contact" className="contact-link" aria-current={pathname === "/contact" ? "page" : undefined}>
             Contact <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
+          <MobileDrawer navigation={links} pathname={pathname} />
         </div>
       </div>
     </header>

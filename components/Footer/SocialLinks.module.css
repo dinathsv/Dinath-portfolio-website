@@ -1,0 +1,62 @@
+/*
+ * From Uiverse.io by PapaUiiss404 - https://uiverse.io/PapaUiiss404/honest-ape-75
+ * MIT License, Copyright (c) vinodjangid07, vinodjangid07 (Vinod Jangid), PapaUiiss404 (Mulis Sahrain)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ 
+ */
+
+.actions { display: flex; align-items: center; gap: .8rem; max-width: 100%; }
+.socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1vw, .65rem);
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 0 20px #0001;
+}
+.social {
+  --hover-color: var(--button);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #ffffff16;
+  border-radius: 50%;
+  background: #2c2c2c;
+  color: white;
+  transition: background-color .3s ease, transform .3s ease;
+}
+.social span { display: grid; place-items: center; }
+.social svg { width: 1.12rem; height: 1.12rem; }
+.social[data-channel="GitHub"] { --hover-color: #515151; }
+.social[data-channel="LinkedIn"] { --hover-color: #9e2230; }
+.social[data-channel="Phone"] { --hover-color: #414141; }
+.social:is(:hover, :focus-visible) { background: var(--hover-color); }
+.social:is(:hover, :focus-visible) span { animation: slideInTop .3s both; }
+.social:active { transform: scale(.9); }
+
+@keyframes slideInTop {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

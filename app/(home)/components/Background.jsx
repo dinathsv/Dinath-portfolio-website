@@ -3,6 +3,7 @@ import { config } from "@/config";
 import EducationTimeline from "./EducationTimeline";
 import TechnicalSkills from "./TechnicalSkills";
 import styles from "./Background.module.css";
+import experience from "./ExperienceCards.module.css";
 
 function Award({ award }) {
   return (
@@ -40,17 +41,17 @@ export default function Background() {
         </div>
 
         <div className={styles.history}>
-          <section id="experience" aria-labelledby="experience-title" className={styles.experience}>
+          <section id="experience" aria-labelledby="experience-title">
             <h3 className={styles.sectionTitle} id="experience-title">
               <BriefcaseBusiness aria-hidden="true" />Experience
             </h3>
-            <ol className={styles.timeline}>
+            <ol className={experience.cards}>
               {config.experiences.map((job) => (
-                <li key={job.company}>
-                  <p className={styles.period}>{job.period.replace(" - ", " – ")}</p>
-                  <h4>{job.position}</h4>
-                  <p className={styles.organization}>{job.company} · {job.location}</p>
-                  <p className={styles.description}>{job.description}</p>
+                <li key={job.company} className={experience.card}>
+                  <p className={experience.period}>{job.period.replace(" - ", " – ")}</p>
+                  <h4 className={experience.title}>{job.position}</h4>
+                  <p className={experience.organization}>{job.company} · {job.location}</p>
+                  <p className={experience.description}>{job.description}</p>
                 </li>
               ))}
             </ol>

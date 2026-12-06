@@ -1,0 +1,90 @@
+/*
+ * From Uiverse.io by Gaurav-WebDev - https://uiverse.io/Gaurav-WebDev/happy-monkey-54
+ * MIT License, Copyright (c) kamehame-ha, kamehame-ha (kameHame HA), Gaurav-WebDev (Gaurav Sharma)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  isolation: isolate;
+}
+
+.card {
+  --card-color: #343434;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--card-color);
+  box-shadow: 0 0 10px rgb(0 0 0 / 20%);
+  color: #fff;
+  text-align: center;
+}
+
+.card:first-child { --card-color: var(--button); }
+.period {
+  font: 500 .75rem/1.5 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.title {
+  margin-top: .35rem;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.organization { margin-top: .4rem; font-size: .9rem; font-weight: 570; }
+.description {
+  max-width: 46ch;
+  margin-top: .65rem;
+  font-size: .92rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 400ms, box-shadow 400ms, background-color 400ms,
+      color 400ms, border-color 400ms, filter 400ms;
+  }
+
+  .card:hover {
+    z-index: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgb(0 0 0 / 28%);
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--card-color) 8%, var(--paper));
+    color: var(--ink);
+  }
+
+  .cards:has(> .card:hover) > .card:not(:hover) {
+    filter: blur(10px);
+    transform: scale(.9);
+    box-shadow: 0 0 5px rgb(0 0 0 / 20%);
+  }
+}

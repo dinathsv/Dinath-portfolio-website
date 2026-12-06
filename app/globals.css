@@ -65,12 +65,11 @@ main:focus:not(:focus-visible) { outline: 0; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center; min-height: 5.4rem; padding-block: 1.35rem; }
 .footer-inner small { font-size: .84rem; color: var(--muted); }
-.footer-inner nav { display: flex; align-items: center; flex-wrap: wrap; gap: 1.35rem; font-size: .87rem; font-weight: 550; }
-.footer-inner a:hover { color: var(--accent); }
+.to-top:hover { color: var(--accent); }
 .to-top { border: 1px solid var(--line); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .3rem; }
 @media (max-width: 820px) {
-  :root { --header-offset: 8rem; }
-  .header-inner { height: auto; grid-template-columns: 1fr auto; grid-template-rows: 3.55rem auto; gap: 0 .5rem; }
+  :root { --header-offset: 4.6rem; }
+  .header-inner { height: 3.75rem; grid-template-columns: 1fr auto; gap: 0 .5rem; }
   .wordmark { font-size: 1rem; gap: .46rem; }
   .brand-icon { width: 1.85rem; height: 1.85rem; }
   .header-actions { gap: .45rem; }

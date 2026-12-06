@@ -1,22 +1,192 @@
-.section { padding-block: var(--section-space); }
-.layout { display: grid; grid-template-columns: minmax(0,.6fr) minmax(0,1.6fr); gap: clamp(2rem,5vw,5rem); align-items: start; }
-.heading h2 span { color: var(--accent); }
-.heading p { max-width: 31ch; margin-top: 1rem; color: var(--muted); font-size: 1rem; line-height: 1.65; }
-.list { border-top: 1px solid var(--line); }
-.card { display: grid; grid-template-columns: minmax(6rem,.34fr) minmax(0,1fr); align-items: start; gap: clamp(1rem,2vw,1.8rem); padding-block: 1.55rem; border-bottom: 1px solid var(--line); }
-.cover { position: relative; aspect-ratio: 1.3; overflow: hidden; border-radius: .2rem; background: var(--surface); }
-.cover img { object-fit: cover; filter: grayscale(1); transition: transform .25s; }
-.topic { color: var(--accent); font: 600 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-.card h3 { margin-top: .45rem; font-size: clamp(1.18rem,1.7vw,1.55rem); font-weight: 590; line-height: 1.22; letter-spacing: -.04em; text-wrap: pretty; }
-.description { color: var(--muted); line-height: 1.6; font-size: .95rem; margin-top: .55rem; }
-.action { display: inline-flex; align-items: center; gap: .4rem; margin-top: .8rem; font-size: .84rem; font-weight: 600; }
-.card:is(:hover,:focus-visible) .action { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; }
-.card:hover .cover img { transform: scale(1.035); }
-@media (max-width: 850px) {
-  .layout { grid-template-columns: minmax(0,1fr); }
-  .heading p { max-width: 45ch; }
+/*
+ * From Uiverse.io by javierBarroso - https://uiverse.io/javierBarroso/rotten-fireant-86
+ * MIT License, Copyright (c) eslam-hany (Eslam Hany), javierBarroso (Javier Barroso)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+.section { padding-block: var(--section-space); overflow-x: clip; }
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem 2rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(1.6rem, 3vw, 2.65rem);
 }
-@media (max-width: 570px) {
-  .card { grid-template-columns: minmax(0,1fr); gap: 1rem; }
-  .cover { aspect-ratio: 2.35; }
+.heading h2 span { color: var(--accent); }
+.heading p { max-width: 37ch; color: var(--muted); line-height: 1.6; text-wrap: pretty; }
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  isolation: isolate;
+}
+.list article { min-width: 0; }
+.card {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: .75rem;
+}
+.book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: 3px 5px 0 -2px var(--line), .25rem .65rem 1.4rem #0002;
+}
+.cover {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: .75rem .75rem 0 0;
+  background: var(--surface);
+}
+.artwork {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  background: var(--surface);
+}
+.artwork img { object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(132deg, transparent 78%, #bd2839 78% 84%, transparent 84%);
+  opacity: .76;
+  mix-blend-mode: screen;
+}
+.leaf, .coverText { display: none; }
+
+.page {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 .75rem .75rem;
+  background: var(--panel);
+}
+.topic {
+  color: var(--accent);
+  font: 650 .72rem/1.45 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.page h3, .coverTitle {
+  margin-top: .58rem;
+  font-size: clamp(1.25rem, 1.83vw, 1.7rem);
+  font-weight: 640;
+  line-height: 1.13;
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+.description { margin-top: .8rem; color: var(--muted); font-size: .96rem; line-height: 1.58; text-wrap: pretty; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  font-weight: 620;
+  font-size: .88rem;
+}
+.card:is(:hover, :focus-visible) .action { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
+
+@media (max-width: 1040px) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 800px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .list { padding-inline: .55rem 1.75rem; }
+  .card:is(:hover, :focus-visible) { z-index: 2; }
+  .book {
+    min-height: 27rem;
+    perspective: 1550px;
+    transition: transform .5s ease;
+  }
+  .page {
+    justify-content: center;
+    padding: 2rem 1.4rem 1.9rem 2.85rem;
+    border: 1px solid var(--line);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--surface), var(--paper) 19%, var(--panel));
+    z-index: 1;
+  }
+  .action { margin-top: 0; }
+  .leaf, .cover {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--line);
+    border-radius: inherit;
+    transition: transform .5s ease, box-shadow .5s ease;
+  }
+  .leaf {
+    display: block;
+    inset: .5rem 0 .5rem 38%;
+    transform-origin: right center;
+    background: linear-gradient(90deg, var(--line), transparent 13%),
+      repeating-linear-gradient(var(--panel) 0 19px, var(--line) 19px 20px);
+    box-shadow: .1rem .2rem .5rem #0003;
+  }
+  .cover {
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    transform-origin: left center;
+    background: var(--surface);
+    box-shadow: .2rem .3rem .9rem #0003;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--accent);
+  }
+  .coverText {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 1.3rem 1.25rem 1.15rem 1.55rem;
+  }
+  .coverArrow { margin-top: auto; align-self: end; color: var(--accent); flex: none; }
+
+  .card:is(:hover, :focus-visible) .book { transform: rotateZ(-6deg); }
+  .card:is(:hover, :focus-visible) .cover { transform: rotateY(-83deg); }
+  .card:is(:hover, :focus-visible) .leaf {
+    transform: translate(25%, 2%) rotateZ(13deg) rotateX(-24deg) rotateY(-10deg);
+    box-shadow: .25rem .65rem 1.2rem #0004;
+  }
 }

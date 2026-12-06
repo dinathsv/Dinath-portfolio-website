@@ -40,12 +40,12 @@
 }
 
 .cvLink:hover { color: var(--accent); border-color: currentColor; }
-.cvLink span, .period, .awardDate {
+.cvLink span, .awardDate {
   font: 500 .75rem/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: .07em;
 }
-.cvLink span, .period { color: var(--muted); }
+.cvLink span { color: var(--muted); }
 
 .awards { display: grid; gap: 1rem; }
 .award {
@@ -74,39 +74,7 @@
 }
 .sectionTitle svg { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); stroke-width: 1.5; }
 
-.timeline, .certificates { margin: 0; padding: 0; list-style: none; }
-.timeline { margin-top: .4rem; padding-inline-start: .3rem; }
-.timeline li {
-  position: relative;
-  border-inline-start: 1px solid var(--line);
-  padding: 0 0 2rem 1.4rem;
-}
-.timeline li:last-child { border-color: transparent; padding-bottom: 0; }
-.timeline li::before {
-  content: "";
-  position: absolute;
-  top: .12rem; left: -.31rem;
-  width: .55rem; height: .55rem;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  background: var(--surface);
-}
-.timeline li:first-child::before { background: var(--accent); }
-.history h4 {
-  margin: .4rem 0 .15rem;
-  font-size: clamp(1.075rem, 1.5vw, 1.32rem);
-  line-height: 1.25;
-  font-weight: 600;
-  letter-spacing: -.04em;
-}
-.organization { font-size: .94rem; line-height: 1.5; }
-.description {
-  color: var(--muted);
-  margin-top: .5rem;
-  font-size: 1rem;
-  line-height: 1.55;
-  max-width: 56ch;
-}
+.certificates { margin: 0; padding: 0; list-style: none; }
 
 .certificates li {
   display: flex;

@@ -1,79 +1,100 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Terminal } from "lucide-react";
-import { FaJava } from "react-icons/fa";
-import {
-  SiApachekafka, SiDocker, SiFastapi, SiKubernetes, SiLangchain, SiLaravel,
-  SiPostgresql, SiPython, SiReact, SiRedis, SiSpringboot,
-} from "react-icons/si";
+import { ArrowDownRight } from "lucide-react";
+import { skillIcons } from "./skillIcons";
 import styles from "./TechStack.module.css";
 
 const groups = [
   {
-    title: "Application development", finish: "silver",
-    tools: [["Java", FaJava], ["Python", SiPython], ["Spring Boot", SiSpringboot], ["FastAPI", SiFastapi], ["Laravel", SiLaravel], ["React", SiReact]],
+    position: "north",
+    title: "Languages",
+    tools: ["Java", "Python", "Go", "Ballerina", "JavaScript", "SQL"],
   },
   {
-    title: "Data & AI", finish: "graphite",
-    tools: [["PostgreSQL", SiPostgresql], ["Redis", SiRedis], ["Kafka", SiApachekafka], ["LangChain", SiLangchain]],
+    position: "northwest",
+    title: "Backend & APIs",
+    tools: ["Spring Boot", "FastAPI", "Laravel", "Django", "REST APIs", "Apache Kafka"],
   },
   {
-    title: "Infrastructure", finish: "red",
-    tools: [["Docker", SiDocker], ["Kubernetes", SiKubernetes]],
+    position: "northeast",
+    title: "Frontend & Mobile",
+    tools: ["React", "Next.js", "React Native", "Tailwind CSS"],
+  },
+  {
+    position: "southwest",
+    title: "DevOps & Operations",
+    tools: ["Docker", "Kubernetes", "Docker Compose", "Git & GitHub", "Linux", "Pytest"],
+  },
+  {
+    position: "southeast",
+    title: "AI & Machine Learning",
+    tools: ["Scikit-Learn", "Google Vertex AI / Gemini", "LangChain", "RAG"],
+  },
+  {
+    position: "south",
+    title: "Databases",
+    tools: ["PostgreSQL (PostGIS)", "MySQL", "Redis", "MariaDB", "SQLite", "Supabase"],
   },
 ];
 
-const satellites = groups.flatMap(({ tools, finish }) => tools.map(([name, Icon]) => ({ name, Icon, finish })));
+const toolLabels = {
+  "Google Vertex AI / Gemini": "Vertex AI / Gemini",
+  "PostgreSQL (PostGIS)": "PostgreSQL",
+};
+
+const traces = [
+  { path: "M500 120 V400", junctions: [[500, 277]], highlight: "M500 251 V268" },
+  { path: "M265 240 H324 L432 348 V400 H500", junctions: [[324, 240], [432, 348]], highlight: "M339 255 L354 270" },
+  { path: "M735 240 H676 L568 348 V400 H500", junctions: [[676, 240], [568, 348]], highlight: "M662 254 L648 268" },
+  { path: "M265 560 H324 L432 452 V400 H500", junctions: [[324, 560], [432, 452]], highlight: "M370 514 L383 501" },
+  { path: "M735 560 H676 L568 452 V400 H500", junctions: [[676, 560], [568, 452]], highlight: "M716 560 H696" },
+  { path: "M500 680 V400", junctions: [[500, 523]], highlight: "M500 553 V534" },
+];
+
+const toolCount = new Set(groups.flatMap(group => group.tools)).size;
 
 export default function TechStack() {
-  const section = useRef(null);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={section} id="tech-stack" aria-labelledby="stack-heading" className={styles.section}>
+    <section id="tech-stack" className={styles.section} aria-labelledby="stack-heading">
       <div className={`page-width ${styles.layout}`}>
-        <div className={styles.inventory}>
+        <div className={styles.heading}>
           <h2 id="stack-heading" className="section-title">Core stack<span>.</span></h2>
-          {groups.map(({ title, finish, tools }) => (
-            <div key={title} className={styles.group} data-finish={finish}>
-              <h3><span aria-hidden="true" />{title}</h3>
-              <ul>{tools.map(([name]) => <li key={name}>{name}</li>)}</ul>
-            </div>
-          ))}
+          <a className={styles.skillsLink} href="#skills">
+            All technical skills <ArrowDownRight size={17} aria-hidden="true" />
+          </a>
         </div>
-        <div className={styles.visual} data-paused={paused || !inView}>
-          <div className={styles.stage} aria-hidden="true">
-            <div className={styles.space}>
-              <i className={styles.axis} />
-              <i className={styles.outerRing} />
-              <i className={styles.innerRing} />
-              <div className={styles.processor}>
-                <i className={styles.topPlate}><span /></i>
-                <i className={styles.sidePlate} />
-                <i className={styles.displayPlate}><Terminal strokeWidth={2.4} /></i>
-              </div>
-              {satellites.map(({ name, Icon, finish }, index) => (
-                <span key={name} className={styles.satellite}
-                  data-orbit={index % 2 === 0 ? "outer" : "inner"}
-                  data-finish={finish} style={{ "--phase": `${Math.floor(index / 2) * 60 + (index % 2) * 30}deg` }}>
-                  <Icon />
-                </span>
-              ))}
-            </div>
-          </div>
-          <button type="button" onClick={() => setPaused(value => !value)} className={styles.control}
-            aria-label={paused ? "Resume orbit" : "Pause orbit"}>
-            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            {paused ? "Resume orbit" : "Pause orbit"}
-          </button>
+
+        <div className={styles.network}>
+          <svg className={styles.traces} viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+            {traces.map(({ path, junctions, highlight }) => (
+              <g key={path}>
+                <path className={styles.traceGlow} d={path} />
+                <path className={styles.trace} d={path} />
+                <path className={styles.traceHighlight} d={highlight} />
+                {junctions.map(([x, y]) => <circle key={`${x},${y}`} className={styles.junction} cx={x} cy={y} r="4" />)}
+              </g>
+            ))}
+          </svg>
+
+          <p className={styles.hub}>
+            <strong>{toolCount}</strong>
+            <span>Technologies</span>
+          </p>
+
+          {groups.map(({ position, title, tools }) => (
+            <section key={title} className={styles.node} data-position={position}>
+              <h3>{title}</h3>
+              <ul className={styles.tools}>
+                {tools.map(tool => {
+                  const Logo = skillIcons[tool];
+                  return (
+                    <li key={tool}>
+                      <span className={styles.logo} aria-hidden="true"><Logo /></span>
+                      <span>{toolLabels[tool] || tool}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
         </div>
       </div>
     </section>
