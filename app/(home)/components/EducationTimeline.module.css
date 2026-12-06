@@ -1,8 +1,5 @@
 .section { margin-top: var(--section-space); }
 .heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding-block: 1.1rem;
   border-top: 1px solid var(--line);
 }
@@ -16,44 +13,61 @@
   letter-spacing: -.045em;
 }
 .heading svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--accent); stroke-width: 1.5; }
-.hint { display: none; }
-.track { display: flex; flex-wrap: wrap; gap: 2rem clamp(2rem, 5vw, 5rem); padding-block: .9rem 2rem; }
-.stop { display: flex; align-items: center; min-width: 0; }
-.course { max-width: 27rem; }
+
+.timeline {
+  --timeline-inset: 1.1rem;
+  position: relative;
+  margin-top: .8rem;
+}
+.rail {
+  position: absolute;
+  inset: .4rem auto 1.3rem 0;
+  width: 1px;
+  background: var(--line);
+}
+.rail span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+}
+.track { display: grid; padding-inline-start: var(--timeline-inset); }
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(10rem, .7fr) minmax(0, 3fr);
+  column-gap: clamp(1rem, 3vw, 2.8rem);
+  padding-bottom: clamp(1.7rem, 3vw, 2.8rem);
+}
+.stop:last-child { padding-bottom: 0; }
+.stop::before {
+  content: "";
+  position: absolute;
+  top: .46rem;
+  left: calc(-.28rem - var(--timeline-inset));
+  width: .62rem;
+  height: .62rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--panel);
+}
 .period {
+  padding-top: .24rem;
   color: var(--accent);
-  font: 600 .75rem/1.4 var(--mono);
-  letter-spacing: .07em;
+  font: 600 .76rem/1.5 var(--mono);
+  letter-spacing: .045em;
   text-transform: uppercase;
 }
 .course h4 {
-  margin-block: .5rem .35rem;
-  font-size: clamp(1.55rem, 3.3vw, 3.35rem);
+  font-size: clamp(1.48rem, 3vw, 2.45rem);
   font-weight: 630;
-  line-height: 1.05;
-  letter-spacing: -.055em;
+  line-height: 1.12;
+  letter-spacing: -.05em;
   text-wrap: balance;
 }
-.institution { font-size: .96rem; font-weight: 560; }
-.description { margin-top: .5rem; color: var(--muted); font-size: .95rem; line-height: 1.55; }
-.connector { display: none; }
+.institution { margin-top: .4rem; font-size: .98rem; font-weight: 560; }
+.description { max-width: 60ch; margin-top: .4rem; color: var(--muted); font-size: .95rem; line-height: 1.55; }
 
-[data-animated] .hint { display: block; }
-[data-animated] .viewport { overflow: clip; }
-[data-animated] .track {
-  flex-wrap: nowrap;
-  gap: 0;
-  width: max-content;
-  padding-inline-end: 1rem;
-  border-block-end: 1px solid var(--line);
+@media (max-width: 620px) {
+  .stop { grid-template-columns: 1fr; row-gap: .45rem; }
 }
-[data-animated] .course { width: clamp(15rem, 53vw, 33rem); max-width: none; }
-[data-animated] .connector {
-  display: block;
-  flex: none;
-  align-self: center;
-  color: var(--accent);
-  width: clamp(3.2rem, 10vw, 9rem);
-  margin-inline: clamp(.25rem, 1.7vw, 1.5rem);
-}
-[data-animated] .stop:nth-child(3) .connector { transform: scaleY(-1); }

@@ -2,11 +2,12 @@
 
 // 3D rotating cards adapted from ilkhoeri on Uiverse.io.
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { LayoutGrid, Play, SquareCode } from "lucide-react";
+import { skillIcons } from "./skillIcons";
 import styles from "./TechnicalSkills.module.css";
 
 export default function TechnicalSkills({ groups }) {
-  const [paused, setPaused] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const section = useRef(null);
 
   useEffect(() => {
@@ -16,37 +17,42 @@ export default function TechnicalSkills({ groups }) {
         target.dataset.visible = String(isIntersecting);
       }
     });
-    for (const group of section.current.querySelectorAll("[data-direction]")) {
+    for (const group of section.current.querySelectorAll("[data-skill-group]")) {
       observer.observe(group);
     }
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section id="skills" ref={section} className={styles.section} aria-labelledby="skills-title" data-paused={paused}>
+    <section id="skills" ref={section} className={styles.section} aria-labelledby="skills-title" data-show-all={showAll}>
       <div className={styles.heading}>
         <h3 id="skills-title" className="section-title">Technical skills<span>.</span></h3>
-        <button type="button" className={`button-secondary ${styles.control}`} onClick={() => setPaused(value => !value)}>
-          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-          {paused ? "Resume rotation" : "Show all skills"}
+        <button type="button" className={`button-secondary ${styles.control}`} aria-controls="skill-groups"
+          onClick={() => setShowAll(value => !value)}>
+          {showAll ? <Play size={16} aria-hidden="true" /> : <LayoutGrid size={16} aria-hidden="true" />}
+          {showAll ? "Resume rotation" : "Show all skills"}
         </button>
       </div>
-      <div className={styles.groups}>
-        {groups.map(({ title, icon, skills }, index) => (
-          <section key={title} className={styles.group} data-direction={index % 2 === 0 ? "left" : "right"}>
-            <h4>{title}</h4>
+      <div id="skill-groups" className={styles.groups}>
+        {groups.map(({ title, icon, skills }) => (
+          <section key={title} className={styles.group} data-skill-group>
+            <h4><span aria-hidden="true">{icon}</span>{title}</h4>
             <div className={styles.stage}>
               <ul className={styles.ring} aria-label={title} style={{
-                "--quantity": skills.length,
+                "--card-step": `${360 / skills.length}deg`,
                 "--card-scale": Math.min(1, 8.5 / skills.length),
-                "--radius-factor": Math.max(.85, .58 / Math.tan(Math.PI / skills.length)),
+                "--radius-factor": Math.max(1, .66 / Math.tan(Math.PI / Math.max(5, skills.length))),
+                "--duration": `${skills.length * 3.4}s`,
               }}>
-                {skills.map(({ name, hot }, skillIndex) => (
-                  <li key={name} className={styles.skill} style={{ "--index": skillIndex }} data-featured={hot || undefined}>
-                    <span aria-hidden="true" className={styles.icon}>{icon}</span>
-                    <span>{name}</span>
-                  </li>
-                ))}
+                {skills.map(({ name, hot }, index) => {
+                  const Logo = skillIcons[name] || SquareCode;
+                  return (
+                    <li key={name} className={styles.skill} style={{ "--index": index }} data-featured={hot || undefined}>
+                      <span className={styles.logo} aria-hidden="true"><Logo /></span>
+                      <span className={styles.label}>{name}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </section>
