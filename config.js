@@ -20,6 +20,10 @@ export const config = {
             title: "ResQAI — AI-Powered Disaster & Emergency Relief Platform",
             description: "Trained random forest models on 30 years of data from 25 Sri Lankan districts to predict flood risk. Built FastAPI and PostGIS services that find the nearest hospital in under a second, and a Vertex AI service that extracts crisis reports in Sinhala, Tamil and English for ambulance dispatch.",
             image: "/projects/resqai_logo.jpeg",
+            shortTitle: "ResQAI",
+            category: "Geospatial AI",
+            cover: "/projects/resqai-relief-map.webp",
+            summary: "Flood forecasts for 25 Sri Lankan districts, with hospital routing and crisis reports in Sinhala, Tamil and English.",
             technologies: ["Python", "FastAPI", "scikit-learn", "SQLAlchemy", "PostgreSQL/PostGIS", "Redis", "Google Vertex AI", "Docker", "React Native"],
             github: "https://github.com/dinathsv/resqai-platform"
         },
@@ -27,6 +31,10 @@ export const config = {
             title: "CORE — Centralized Operations & Routing Engine",
             description: "Building a supply chain platform that connects inventory, order and supplier services through Kafka. Designed the Spring Cloud Gateway for authentication, rate limiting and routing. Operators can ask Assist, a LangChain agent, to investigate gateway logs, check stock and look up demand forecasts.",
             image: "/projects/CORE_logo.png",
+            shortTitle: "CORE",
+            category: "Distributed systems",
+            cover: "/projects/core-routing-engine.webp",
+            summary: "Kafka connects orders, stock and suppliers. A LangChain assistant helps operators investigate gateway logs and check demand forecasts.",
             technologies: ["Java", "Spring Boot", "Spring Cloud Gateway", "Apache Kafka", "Python", "FastAPI", "LangChain", "RAG"],
             github: "https://github.com/dinathsv/CORE"
         },
@@ -34,6 +42,10 @@ export const config = {
             title: "ivy.lk — E-Commerce Order Management System",
             description: "Built and deployed a Laravel order management platform for a retail client. Staff manage orders and pricing, send SMS updates and generate PDF invoices. I handled hosting and production support through handover.",
             image: "/projects/IVY_logo.jpeg",
+            shortTitle: "ivy.lk",
+            category: "E-commerce",
+            cover: "/projects/ivy-order-receipt.webp",
+            summary: "A live retail platform that brings orders, pricing, SMS updates and PDF invoices into one workflow.",
             technologies: ["Laravel 12", "PHP 8.2", "MySQL", "Blade", "Alpine.js", "Tailwind CSS", "Vite", "PHPUnit"],
             demo: "https://ivy.lk"
         },

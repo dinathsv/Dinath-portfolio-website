@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { ArrowUpRight } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import styles from "../contact.module.css";
 
@@ -84,8 +85,8 @@ export default function ContactForm({ emailHref }) {
         {errors.message && <span id="message-error" className={styles.error}>{errors.message.message}</span>}
       </div>
 
-      <button type="submit" className={styles.submit} disabled={isSubmitting}>
-        {isSubmitting ? "Sending…" : "Send message"}
+      <button type="submit" className={`button-primary ${styles.submit}`} disabled={isSubmitting}>
+        {isSubmitting ? "Sending…" : "Send message"} <ArrowUpRight size={16} aria-hidden="true" />
       </button>
       <div role="status" className={styles.feedback}>
         {delivery === "sent" && "Message sent. Thanks for getting in touch!"}

@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { config } from "@/config";
 import ContactForm from "./components/ContactForm";
 import styles from "./contact.module.css";
@@ -13,8 +14,8 @@ export default function ContactPage() {
   return (
     <section id="contact" className={`page-width ${styles.page}`} aria-labelledby="contact-title">
       <div className={styles.intro}>
-        <p className={styles.kicker}>Contact</p>
-        <h1 id="contact-title">Drop me<br /><em>a line.</em></h1>
+        <p className="eyebrow"><span className="red-rule" /> Contact</p>
+        <h1 id="contact-title">Get in<br />touch<span>.</span></h1>
         <p className={styles.lead}>
           I’m based in Colombo, Sri Lanka, and available for a one-year software engineering internship from January 2027. Have a role or project in mind?
         </p>
@@ -23,7 +24,7 @@ export default function ContactPage() {
       <div className={styles.letter}>
         <div className={styles.letterHeading}>
           <h2>Write to me</h2>
-          <span className={styles.postmark} aria-hidden="true" />
+          <Mail size={24} strokeWidth={1.5} aria-hidden="true" />
         </div>
         <ContactForm emailHref={email.link} />
       </div>

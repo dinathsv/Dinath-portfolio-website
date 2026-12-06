@@ -1,37 +1,30 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./projects.module.css";
 
 const filters = [
-  { label: "All projects", key: "all" },
-  { label: "Live sites", key: "demo" },
-  { label: "Source code", key: "github" },
+  { key: "all", label: "All projects", field: null },
+  { key: "live", label: "Live sites", field: "demo" },
+  { key: "source", label: "Source code", field: "github" },
 ];
 
-export function ProjectsList({ projects }) {
-  const [activeKey, setActiveKey] = useState("all");
-  const visibleProjects = projects.filter((project) => activeKey === "all" || project[activeKey]);
+export function ProjectsList({ projects, filter }) {
+  const active = filters.find(item => item.key === filter) || filters[0];
+  const visibleProjects = projects.filter(project => !active.field || project[active.field]);
 
   return (
     <>
-      <div className={styles.filters} role="group" aria-label="Filter projects">
-        {filters.map(({ label, key }) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={activeKey === key}
-            aria-controls="project-list"
-            onClick={() => setActiveKey(key)}
-          >
+      <nav className={styles.filters} aria-label="Filter projects">
+        {filters.map(({ key, label }) => (
+          <Link key={key} href={key === "all" ? "/projects" : `/projects?filter=${key}`}
+            scroll={false} aria-current={active.key === key ? "page" : undefined}>
             {label}
-          </button>
+          </Link>
         ))}
-      </div>
-      <p className={styles.screenReaderText} role="status">{visibleProjects.length} projects</p>
+      </nav>
+      <p className="sr-only" role="status">{visibleProjects.length} projects</p>
       <div id="project-list" className={styles.archiveGrid}>
-        {visibleProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
+        {visibleProjects.map(project => <ProjectCard key={project.title} project={project} />)}
       </div>
     </>
   );

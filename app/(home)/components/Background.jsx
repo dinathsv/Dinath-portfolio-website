@@ -1,14 +1,11 @@
-import { BadgeCheck, BriefcaseBusiness, Download, GraduationCap, Star } from "lucide-react";
+import { BadgeCheck, BriefcaseBusiness, Download, GraduationCap, Trophy } from "lucide-react";
 import { config } from "@/config";
 import styles from "./Background.module.css";
 
 function Award({ award }) {
   return (
     <article className={styles.award}>
-      <div className={styles.medal} aria-hidden="true">
-        <span className={styles.ribbon} />
-        <span className={styles.medalFace}><Star /></span>
-      </div>
+      <Trophy className={styles.medal} aria-hidden="true" />
       <div>
         <p className={styles.awardDate}>Award · {award.date}</p>
         <h3>{award.title}</h3>
@@ -24,7 +21,7 @@ export default function Background() {
       <div className="page-width">
         <div className={styles.lead}>
           <div className={styles.intro}>
-            <h2 id="about-title">About <em>me.</em></h2>
+            <h2 id="about-title" className="section-title">About me<span>.</span></h2>
             <p>
               I study IT at the University of Moratuwa. For my freelance clients,
               I’ve handled everything from setting up domains to tracking down

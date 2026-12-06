@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navigation = [
-  { label: "Overview", href: "/" },
-  { label: "Projects", href: "/projects" },
+  { label: "Overview", href: "/#top" },
+  { label: "Work", href: "/#work" },
   { label: "Articles", href: "/#articles" },
   { label: "About", href: "/#about" },
 ];
@@ -31,7 +31,7 @@ export default function Header() {
       const work = document.getElementById("work");
       if (about && about.getBoundingClientRect().top <= offset) setSection("About");
       else if (articles && articles.getBoundingClientRect().top <= offset) setSection("Articles");
-      else if (work && work.getBoundingClientRect().top <= offset) setSection("Projects");
+      else if (work && work.getBoundingClientRect().top <= offset) setSection("Work");
       else setSection("Overview");
     };
     updateSection();
@@ -65,7 +65,7 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const active = pathname === "/" ? section || "Overview" : pathname === "/projects" ? "Projects" : "Contact";
+  const active = pathname === "/" ? section || "Overview" : pathname === "/projects" ? "Work" : "Contact";
 
   return (
     <header className="site-header" ref={header}>
@@ -76,7 +76,10 @@ export default function Header() {
         </Link>
         <nav ref={nav} className={`top-nav${menuOpen ? " is-open" : ""}`} id="primary-navigation" aria-label="Primary">
           {navigation.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={active === label ? (href === pathname ? "page" : "location") : undefined} onClick={() => setMenuOpen(false)}>
+            <Link key={href} href={href}
+              data-active={active === label || undefined}
+              aria-current={pathname === "/" && active === label ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}>
               {label}
             </Link>
           ))}
@@ -84,7 +87,7 @@ export default function Header() {
         <div className="header-actions">
           <ThemeToggle />
           <Link href="/contact" className="contact-link" aria-current={active === "Contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>
-            Get in touch
+            Contact <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
           <button
             className="menu-trigger" ref={menuButton} type="button"

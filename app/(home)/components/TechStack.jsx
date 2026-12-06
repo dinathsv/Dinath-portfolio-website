@@ -11,15 +11,15 @@ import styles from "./TechStack.module.css";
 
 const groups = [
   {
-    title: "Application development", finish: "mint",
+    title: "Application development", finish: "silver",
     tools: [["Java", FaJava], ["Python", SiPython], ["Spring Boot", SiSpringboot], ["FastAPI", SiFastapi], ["Laravel", SiLaravel], ["React", SiReact]],
   },
   {
-    title: "Data & AI", finish: "cream",
+    title: "Data & AI", finish: "graphite",
     tools: [["PostgreSQL", SiPostgresql], ["Redis", SiRedis], ["Kafka", SiApachekafka], ["LangChain", SiLangchain]],
   },
   {
-    title: "Infrastructure", finish: "copper",
+    title: "Infrastructure", finish: "red",
     tools: [["Docker", SiDocker], ["Kubernetes", SiKubernetes]],
   },
 ];
@@ -41,7 +41,7 @@ export default function TechStack() {
     <section ref={section} id="tech-stack" aria-labelledby="stack-heading" className={styles.section}>
       <div className={`page-width ${styles.layout}`}>
         <div className={styles.inventory}>
-          <h2 id="stack-heading">Core <em>stack.</em></h2>
+          <h2 id="stack-heading" className="section-title">Core stack<span>.</span></h2>
           {groups.map(({ title, finish, tools }) => (
             <div key={title} className={styles.group} data-finish={finish}>
               <h3><span aria-hidden="true" />{title}</h3>

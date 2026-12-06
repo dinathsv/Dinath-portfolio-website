@@ -8,12 +8,13 @@ export const metadata = {
   description: "Explore Sivaranjan Dinath’s backend systems, AI services and live client platforms.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage({ searchParams }) {
+  const { filter } = await searchParams;
   return (
     <section id="projects" className={styles.archive}>
       <div className="page-width">
         <SectionTitle />
-        <ProjectsList projects={config.projects} />
+        <ProjectsList projects={config.projects} filter={filter} />
       </div>
     </section>
   );
