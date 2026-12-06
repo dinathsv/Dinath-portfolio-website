@@ -6,8 +6,7 @@
 }
 
 .lead,
-.history,
-.repertoire {
+.history {
   display: grid;
   align-items: start;
   gap: clamp(2.5rem, 6vw, 6rem);
@@ -59,8 +58,10 @@
 .event { color: var(--muted); font-size: .94rem; line-height: 1.55; }
 .medal { color: var(--accent); width: 1.7rem; height: 1.7rem; stroke-width: 1.5; }
 
-.history, .repertoire { margin-top: clamp(3.25rem, 6vw, 5rem); }
-.history { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.history {
+  margin-top: clamp(3.25rem, 6vw, 5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .sectionTitle {
   display: flex;
   align-items: center;
@@ -73,7 +74,7 @@
 }
 .sectionTitle svg { flex: none; width: 1.5rem; height: 1.5rem; color: var(--accent); stroke-width: 1.5; }
 
-.timeline, .courses, .certificates { margin: 0; padding: 0; list-style: none; }
+.timeline, .certificates { margin: 0; padding: 0; list-style: none; }
 .timeline { margin-top: .4rem; padding-inline-start: .3rem; }
 .timeline li {
   position: relative;
@@ -91,9 +92,6 @@
   background: var(--surface);
 }
 .timeline li:first-child::before { background: var(--accent); }
-.courses li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
-.courses li:first-child { padding-top: .4rem; border: 0; }
-.courses li:last-child { padding-bottom: 0; }
 .history h4 {
   margin: .4rem 0 .15rem;
   font-size: clamp(1.075rem, 1.5vw, 1.32rem);
@@ -110,29 +108,20 @@
   max-width: 56ch;
 }
 
-.repertoire { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
-.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; }
-.skills > div, .certificates li { border-top: 1px solid var(--line); padding-block: 1rem; }
-.skills dt {
+.certificates li {
   display: flex;
-  align-items: center;
-  gap: .55rem;
-  font-size: 1.01rem;
-  font-weight: 600;
-  letter-spacing: -.023em;
+  align-items: start;
+  gap: .65rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.5;
 }
-.skills dt span, .certificates svg { color: var(--accent); }
-.skills dt svg { width: 1.1rem; height: 1.1rem; }
-.skills dd { margin: .45rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
-.certificates li { display: flex; align-items: start; gap: .65rem; font-size: 1rem; line-height: 1.5; }
-.certificates svg { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .14rem; stroke-width: 1.65; }
+.certificates svg { color: var(--accent); flex: none; width: 1.1rem; height: 1.1rem; margin-top: .14rem; stroke-width: 1.65; }
 
 @media (max-width: 900px) {
-  .lead, .history, .repertoire { gap: 2rem; }
+  .lead, .history { gap: 2rem; }
 }
 @media (max-width: 720px) {
-  .lead, .history, .repertoire { grid-template-columns: 1fr; }
-}
-@media (max-width: 470px) {
-  .skills { grid-template-columns: 1fr; }
+  .lead, .history { grid-template-columns: 1fr; }
 }

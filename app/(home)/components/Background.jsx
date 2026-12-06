@@ -1,5 +1,7 @@
-import { BadgeCheck, BriefcaseBusiness, Download, GraduationCap, Trophy } from "lucide-react";
+import { BadgeCheck, BriefcaseBusiness, Download, Trophy } from "lucide-react";
 import { config } from "@/config";
+import EducationTimeline from "./EducationTimeline";
+import TechnicalSkills from "./TechnicalSkills";
 import styles from "./Background.module.css";
 
 function Award({ award }) {
@@ -54,38 +56,6 @@ export default function Background() {
             </ol>
           </section>
 
-          <section id="education" aria-labelledby="education-title" className={styles.education}>
-            <h3 className={styles.sectionTitle} id="education-title">
-              <GraduationCap aria-hidden="true" />Education
-            </h3>
-            <ul className={styles.courses}>
-              {config.education.map((course) => (
-                <li key={course.degree}>
-                  <p className={styles.period}>{course.period.replace(" - ", " – ")}</p>
-                  <h4>{course.degree}</h4>
-                  <p className={styles.organization}>
-                    {course.institution} · {course.grade ?? course.status}
-                  </p>
-                  <p className={styles.description}>{course.description}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-
-        <div className={styles.repertoire}>
-          <section id="skills" aria-labelledby="skills-title">
-            <h3 className={styles.sectionTitle} id="skills-title">Technical skills</h3>
-            <dl className={styles.skills}>
-              {config.skills.map((group) => (
-                <div key={group.title}>
-                  <dt><span aria-hidden="true">{group.icon}</span>{group.title}</dt>
-                  <dd>{group.skills.map((skill) => skill.name).join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
           <section id="certifications" aria-labelledby="certifications-title">
             <h3 className={styles.sectionTitle} id="certifications-title">Certifications</h3>
             <ul className={styles.certificates}>
@@ -95,6 +65,9 @@ export default function Background() {
             </ul>
           </section>
         </div>
+
+        <EducationTimeline courses={config.education} />
+        <TechnicalSkills groups={config.skills} />
       </div>
     </section>
   );

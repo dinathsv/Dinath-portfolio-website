@@ -1,0 +1,84 @@
+/* From Uiverse.io by ilkhoeri. */
+.section { margin-top: var(--section-space); }
+.heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem; }
+.heading h3 span { color: var(--accent); }
+.control { min-height: 2.65rem; }
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.group {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 1.4rem 1rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
+  text-align: center;
+}
+.group h4 { font-size: 1.16rem; font-weight: 620; line-height: 1.2; letter-spacing: -.03em; }
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 11.5rem;
+  overflow: clip;
+  background: radial-gradient(ellipse 54% 55% at center, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+}
+.ring {
+  --width: clamp(3.8rem, calc(25cqw * var(--card-scale)), 5.55rem);
+  --height: calc(var(--width) * 1.2);
+  --radius: calc(var(--width) * var(--radius-factor));
+  position: relative;
+  width: var(--width);
+  height: var(--height);
+  transform-style: preserve-3d;
+  animation: rotateCards 24s linear infinite reverse;
+}
+.group[data-direction="right"] .ring { animation-direction: normal; }
+.group[data-visible="false"] .ring { animation-play-state: paused; }
+
+@keyframes rotateCards {
+  from { transform: perspective(850px) rotateX(-12deg) rotateY(0turn); }
+  to { transform: perspective(850px) rotateX(-12deg) rotateY(1turn); }
+}
+
+.skill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  padding: .25rem;
+  border: 1px solid var(--control-border);
+  border-radius: .55rem;
+  background: radial-gradient(ellipse at top, var(--surface), var(--panel) 83%);
+  box-shadow: 0 .2rem .75rem #0002;
+  color: var(--ink);
+  font-size: clamp(.64rem, 3.1cqw, .8rem);
+  font-weight: 590;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  backface-visibility: hidden;
+  transform: rotateY(calc((1turn / var(--quantity)) * var(--index))) translateZ(var(--radius));
+}
+.skill[data-featured] {
+  border-color: var(--accent);
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--accent) 13%, var(--panel)), var(--panel) 84%);
+}
+.icon { color: var(--accent); font-size: 1.18rem; }
+[data-paused="true"] .stage { min-height: 0; margin-top: 1rem; background: none; }
+[data-paused="true"] .ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.3rem, 1fr)); gap: .45rem; width: 100%; height: auto; animation: none; }
+[data-paused="true"] .skill { position: static; min-height: 3.6rem; transform: none; box-shadow: none; }
+
+@media (max-width: 960px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 590px) { .groups { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .control { display: none; }
+  .stage { min-height: 0; margin-top: 1rem; background: none; }
+  .ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.3rem, 1fr)); gap: .45rem; width: 100%; height: auto; animation: none; }
+  .skill { position: static; min-height: 3.6rem; transform: none; box-shadow: none; }
+}

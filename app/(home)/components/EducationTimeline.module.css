@@ -1,0 +1,59 @@
+.section { margin-top: var(--section-space); }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.heading h3 {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+  font-weight: 580;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.heading svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--accent); stroke-width: 1.5; }
+.hint { display: none; }
+.track { display: flex; flex-wrap: wrap; gap: 2rem clamp(2rem, 5vw, 5rem); padding-block: .9rem 2rem; }
+.stop { display: flex; align-items: center; min-width: 0; }
+.course { max-width: 27rem; }
+.period {
+  color: var(--accent);
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.course h4 {
+  margin-block: .5rem .35rem;
+  font-size: clamp(1.55rem, 3.3vw, 3.35rem);
+  font-weight: 630;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.institution { font-size: .96rem; font-weight: 560; }
+.description { margin-top: .5rem; color: var(--muted); font-size: .95rem; line-height: 1.55; }
+.connector { display: none; }
+
+[data-animated] .hint { display: block; }
+[data-animated] .viewport { overflow: clip; }
+[data-animated] .track {
+  flex-wrap: nowrap;
+  gap: 0;
+  width: max-content;
+  padding-inline-end: 1rem;
+  border-block-end: 1px solid var(--line);
+}
+[data-animated] .course { width: clamp(15rem, 53vw, 33rem); max-width: none; }
+[data-animated] .connector {
+  display: block;
+  flex: none;
+  align-self: center;
+  color: var(--accent);
+  width: clamp(3.2rem, 10vw, 9rem);
+  margin-inline: clamp(.25rem, 1.7vw, 1.5rem);
+}
+[data-animated] .stop:nth-child(3) .connector { transform: scaleY(-1); }
