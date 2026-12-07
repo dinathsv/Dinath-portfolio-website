@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import Header from "@/components/Header";
+import Starfield from "@/components/Starfield";
 import BackgroundParticles from "@/components/BackgroundParticles";
 import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/Providers/Theme";
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <body className={geistSans.className} id="top">
         <ThemeProvider attribute="data-theme" storageKey="portfolio-theme" defaultTheme="dark" enableSystem>
+          <Starfield />
           <BackgroundParticles />
           <a className="skip-link" href="#main-content">Skip to content</a>
           <Header />

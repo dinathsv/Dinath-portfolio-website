@@ -1,0 +1,76 @@
+/*
+ * From Uiverse.io by amir_6539 - https://uiverse.io/amir_6539/red-duck-82
+ * MIT License, Copyright (c) amir_6539 (Amir_Code_09)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+.scene {
+  --tile-size: 2000px;
+  --star-color: #555a65;
+  --star-opacity: .2;
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #e5e9f0 0%, #fafafa 100%);
+}
+
+:global(html[data-theme="dark"]) .scene {
+  --star-color: #fff;
+  --star-opacity: .42;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+/* Each extra tile keeps the stars continuous when the animation wraps. */
+.scene span {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--tile-size));
+  background: var(--star-color);
+  mask-size: var(--tile-size) var(--tile-size);
+  mask-repeat: repeat;
+  mask-position: center top;
+}
+
+.fine {
+  opacity: var(--star-opacity);
+  mask-image: url("/background/stars-fine.png");
+  animation: rise 50s linear infinite;
+}
+
+.medium {
+  opacity: calc(var(--star-opacity) * .8);
+  mask-image: url("/background/stars-medium.png");
+  animation: rise 100s linear infinite;
+}
+
+.bright {
+  opacity: calc(var(--star-opacity) * .65);
+  mask-image: url("/background/stars-bright.png");
+  animation: rise 150s linear infinite;
+}
+
+@keyframes rise {
+  to { transform: translateY(calc(-1 * var(--tile-size))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene span { animation: none; }
+}
