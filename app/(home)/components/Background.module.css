@@ -1,6 +1,6 @@
 .about {
   color: var(--ink);
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 24%, transparent);
   border-top: 1px solid var(--line);
   padding-block: var(--section-space);
 }

@@ -1,7 +1,6 @@
 import { BadgeCheck, BriefcaseBusiness, Download, Trophy } from "lucide-react";
 import { config } from "@/config";
 import EducationTimeline from "./EducationTimeline";
-import TechnicalSkills from "./TechnicalSkills";
 import styles from "./Background.module.css";
 import experience from "./ExperienceCards.module.css";
 
@@ -68,7 +67,6 @@ export default function Background() {
         </div>
 
         <EducationTimeline courses={config.education} />
-        <TechnicalSkills groups={config.skills} />
       </div>
     </section>
   );
