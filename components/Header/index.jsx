@@ -11,9 +11,9 @@ import styles from "./Navigation.module.css";
 
 const navigation = [
   { label: "Overview", mobileLabel: "Home", id: "top", Icon: House },
+  { label: "About", id: "about", Icon: UserRound },
   { label: "Work", id: "work", Icon: Folder },
   { label: "Articles", id: "articles", Icon: BookOpen },
-  { label: "About", id: "about", Icon: UserRound },
 ];
 
 export default function Header() {

@@ -1,20 +1,8 @@
-.about {
+.section {
   color: var(--ink);
   background: color-mix(in srgb, var(--panel) 24%, transparent);
   border-top: 1px solid var(--line);
   padding-block: var(--section-space);
-}
-
-.lead,
-.history {
-  display: grid;
-  align-items: start;
-  gap: clamp(2.5rem, 6vw, 6rem);
-}
-
-.lead {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  align-items: center;
 }
 
 .intro h2 span { color: var(--accent); }
@@ -58,10 +46,10 @@
 .event { color: var(--muted); font-size: .94rem; line-height: 1.55; }
 .medal { color: var(--accent); width: 1.7rem; height: 1.7rem; stroke-width: 1.5; }
 
-.history {
+.subsection {
   margin-top: clamp(3.25rem, 6vw, 5rem);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.subsection, .awards { max-width: 69rem; margin-inline: auto; }
 .sectionTitle {
   display: flex;
   align-items: center;
@@ -86,10 +74,3 @@
   line-height: 1.5;
 }
 .certificates svg { color: var(--accent); flex: none; width: 1.1rem; height: 1.1rem; margin-top: .14rem; stroke-width: 1.65; }
-
-@media (max-width: 900px) {
-  .lead, .history { gap: 2rem; }
-}
-@media (max-width: 720px) {
-  .lead, .history { grid-template-columns: 1fr; }
-}
