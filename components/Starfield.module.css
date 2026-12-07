@@ -36,7 +36,7 @@
 :global(html[data-theme="dark"]) .scene {
   --star-color: #fff;
   --star-opacity: .42;
-  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  background: var(--paper);
 }
 
 /* Each extra tile keeps the stars continuous when the animation wraps. */

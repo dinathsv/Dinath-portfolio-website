@@ -29,8 +29,7 @@
   padding: .26rem;
   border: 1px solid var(--line);
   border-radius: 99rem;
-  background: color-mix(in srgb, var(--surface) 84%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
+  background: transparent;
   box-shadow: 0 .3rem 1rem #0001;
 }
 

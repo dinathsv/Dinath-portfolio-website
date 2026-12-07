@@ -11,10 +11,19 @@ export default function Background() {
         <div className={styles.intro}>
           <h2 id="about-title" className="section-title">About me<span>.</span></h2>
           <p>
-            I study IT at the University of Moratuwa. For my freelance clients,
-            I’ve handled everything from setting up domains to tracking down
-            errors in production. I’m especially interested in API gateways and
-            how services authenticate and talk to each other.
+            As a dedicated software engineer with recent freelancing experience, I have
+            developed end-to-end web and software solutions for diverse clients, focusing
+            on robust backend systems, intuitive UI/UX designs, and scalable applications.
+            My work includes delivering custom logistics platforms and service booking
+            systems that drive operational efficiency.
+          </p>
+          <p>
+            Currently pursuing a Bachelor of Information Technology degree and a National
+            Diploma in Information Technology at the University of Moratuwa, I am committed
+            to academic and professional growth. My skills in association rule mining,
+            k-means clustering, and the Apriori Algorithm complement certifications in
+            Python, Java, and programming fundamentals, equipping me to thrive in dynamic
+            tech environments.
           </p>
           <a className={styles.cvLink} href="/Dinath_Sivaranjan_CV.pdf" download>
             <Download size={17} aria-hidden="true" /> Download my CV <span>PDF</span>

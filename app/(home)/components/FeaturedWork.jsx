@@ -27,7 +27,10 @@ export default function FeaturedWork({ projects, total }) {
     <section id="work" aria-labelledby="selected-work-title" className={styles.featured}>
       <div className="page-width">
         <div className={styles.featuredHeading}>
-          <h2 id="selected-work-title" className="section-title">Selected work<span>.</span></h2>
+          <div>
+            <h2 id="selected-work-title" className="section-title">Projects<span>.</span></h2>
+            <p className={styles.subtitle}>Things I&apos;ve built</p>
+          </div>
           <Link href="/projects" className={styles.archiveLink}>All {total} projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
         <div role="tablist" aria-label="Featured projects" className={styles.tabs}>

@@ -190,3 +190,7 @@
     box-shadow: .25rem .65rem 1.2rem #0004;
   }
 }
+
+:global(html[data-theme="dark"]) :is(.card, .cover, .leaf, .page) {
+  background: var(--paper);
+}

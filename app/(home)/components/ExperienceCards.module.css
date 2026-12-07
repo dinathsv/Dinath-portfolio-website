@@ -45,6 +45,10 @@
 }
 
 .card:first-child { --card-color: var(--button); }
+:global(html[data-theme="dark"]) .card {
+  --card-color: var(--paper);
+  border-color: var(--line);
+}
 .period {
   font: 500 .75rem/1.5 var(--mono);
   letter-spacing: .07em;
