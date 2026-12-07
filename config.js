@@ -263,6 +263,7 @@ export const config = {
         {
             degree: "National Diploma in IT (NDT)",
             institution: "ITUM, University of Moratuwa",
+            logo: "/itum-logo.png",
             period: "Feb 2025 - Feb 2028",
             field: "Information Technology",
             status: "Pursuing",
@@ -271,6 +272,7 @@ export const config = {
         {
             degree: "Bachelor of IT (BIT), External",
             institution: "University of Moratuwa",
+            logo: "/uom-logp.png",
             period: "Mar 2024 - Mar 2027",
             field: "Information Technology",
             status: "Pursuing",
@@ -279,6 +281,7 @@ export const config = {
         {
             degree: "Diploma in IT & English",
             institution: "ESOFT Metro Campus",
+            logo: "/esoft-logo.png",
             period: "2022 - 2023",
             field: "Information Technology & English",
             grade: "Merit",
