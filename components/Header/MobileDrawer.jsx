@@ -8,7 +8,7 @@ export default function MobileDrawer({ navigation, pathname }) {
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 821px)");
     const closeOnDesktop = event => {
-      if (event.matches) panel.current?.hidePopover();
+      if (event.matches) panel.current?.hidePopover?.();
     };
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
@@ -30,7 +30,7 @@ export default function MobileDrawer({ navigation, pathname }) {
           <ul className={styles.list}>
             {items.map(({ id, label, mobileLabel, href, current }, index) => (
               <li key={id} className={styles.item} style={{ "--order": index }}>
-                <Link href={href} aria-current={current} className={styles.link} onClick={() => panel.current.hidePopover()}>
+                <Link href={href} aria-current={current} className={styles.link} onClick={() => panel.current?.hidePopover?.()}>
                   <span>{mobileLabel || label}</span>
                 </Link>
               </li>

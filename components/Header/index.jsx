@@ -33,7 +33,13 @@ export default function Header() {
     updateSection();
     window.addEventListener("scroll", updateSection, { passive: true });
     window.addEventListener("resize", updateSection);
-    const links = navigation.map(item => {
+    return () => {
+      window.removeEventListener("scroll", updateSection);
+      window.removeEventListener("resize", updateSection);
+    };
+  }, [pathname]);
+
+  const links = navigation.map(item => {
     const archive = item.id === "work" && pathname === "/projects";
     return {
       ...item,
@@ -41,13 +47,6 @@ export default function Header() {
       current: archive ? "page" : pathname === "/" && section === item.id ? "location" : undefined,
     };
   });
-
-  return () => {
-      window.removeEventListener("scroll", updateSection);
-      window.removeEventListener("resize", updateSection);
-    };
-  }, [pathname]);
-
   return (
     <header className="site-header" ref={header}>
       <div className="page-width header-inner">
